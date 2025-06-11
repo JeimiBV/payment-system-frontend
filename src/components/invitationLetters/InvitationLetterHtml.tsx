@@ -14,22 +14,16 @@ export default function InvitationLetterHtml({
   });
 
   return (
-    <>
-      <header
-        className="flex mb-6 text-center border-b-2 pb-4"
-        style={{
-          borderColor: "#6B7280",
-          color: "#1F2937",
-        }}
-      >
+    <div className="page">
+      <header className="flex mb-6 text-center border-b-2 pb-4 border-[#6B7280] text-[#1F2937]">
         <Image
           alt={letter.to}
           src={"/Logosigloxx.jpeg"}
-          width={70}
-          height={70}
+          width={50}
+          height={50}
           unoptimized
         />
-        <div className="w-3/4 flex flex-col justify-center items-start ml-8 text-sm font-semibold">
+        <div className="flex flex-col justify-center items-start ml-8 text-sm font-semibold">
           <h1 className="text-xl font-bold uppercase">
             UNIVERSIDAD NACIONAL SIGLO XX
           </h1>
@@ -60,7 +54,7 @@ export default function InvitationLetterHtml({
           </p>
           <p
             className="font-semibold underline uppercase mt-14"
-            style={{ color: "#374151" }} // equivale a text-gray-700
+            style={{ color: "#374151" }}
           >
             {letter.program}
           </p>
@@ -113,7 +107,7 @@ export default function InvitationLetterHtml({
                   {index === 0 && (
                     <td
                       rowSpan={letter.sessions.length}
-                      className="border-2 px-2 py-1 align-top w-1/2 text-justify"
+                      className="border-2 p-2 align-top w-1/2 text-justify"
                     >
                       {letter.content}
                     </td>
@@ -212,6 +206,84 @@ export default function InvitationLetterHtml({
           </p>
         </div>
 
+        <div className="mb-6">
+          <h2 className="font-bold underline mb-2">
+            5. OBLIGACIONES DEL DOCENTE
+          </h2>
+          <ul className="list-disc pl-6 space-y-1 text-justify">
+            <li>
+              Deberá enviar su Hoja de Vida documentada (grados académicos,
+              títulos y certificados), fotocopia del CI, para la carpeta
+              académica de la Universidad Nacional Siglo XX, en formato pdf.
+            </li>
+            <li>
+              Presentar el plan global en la primera clase del módulo
+              correspondiente.
+            </li>
+            <li>
+              Presentar las siguientes ACTAS:
+              <ul className="list-disc pl-6 space-y-1">
+                <li>
+                  <strong>Acta 01.</strong> Formato plan académico modular
+                  (presentar a los participantes y subirlo a la plataforma el
+                  primer día de clases)
+                </li>
+                <li>
+                  <strong>Acta 02.</strong> Plan de Desarrollo Curricular
+                  (redacción en tiempo pasado del cumplimento de la primera
+                  acta).
+                </li>
+                <li>
+                  <strong>Acta 03.</strong> Planilla de Acta de Notas
+                  (calificaciones finales APROBADOS Y REPROBADOS).
+                </li>
+                <li>
+                  <strong>Acta 04.</strong> Desarrollo Curricular de Notas (las
+                  columnas pueden ser modificadas acorde a las actividades
+                  calificadas).
+                </li>
+                <li>
+                  <strong>Acta 05.</strong> Planilla de Acta de Notas de Segunda
+                  Instancia. En caso de reprobaciones los maestrantes se sujetan
+                  a la segunda instancia con la actividad designada por el
+                  docente, el plazo de la segunda instancia es de 3 a 5 días
+                  máximo, (<strong>nota única de 71 puntos</strong>).
+                </li>
+              </ul>
+            </li>
+            <li>
+              Las actas deben presentarse de acuerdo al cronograma. El
+              incumplimiento de esta cláusula deshabilita al docente para seguir
+              dentro del plantel docente.
+            </li>
+            <li>
+              En caso de que surja algún inconveniente que impida su presencia
+              en el desarrollo del módulo, deberá enviar su reemplazo con una
+              preparación académica igual o superior a la suya, con el fin de
+              velar la calidad académica que la Universidad imparte a los
+              postgraduantes.
+            </li>
+            <li>
+              <strong>
+                Es obligación del Docente gestionar las actividades en
+                plataforma Moodle, interactuar y responder a las dudas del
+                posgraduante.
+              </strong>
+            </li>
+            <li>
+              Al finalizar el módulo, el docente estará sujeto a la evaluación
+              registrada por los posgaduantes, otorgando al docente una
+              valoración cuali cuanti que permita al docente mejorar las
+              competencias pedagógicas y su recontratación.
+            </li>
+            <li>
+              No queda exento a las invitaciones para validar proyectos en
+              calidad de experto en pro de las mejoras de los planes
+              curriculares.
+            </li>
+          </ul>
+        </div>
+
         <div className="mb-6 text-justify">
           <h2 className="font-bold underline mb-2">
             6. HONORARIOS PROFESIONALES
@@ -221,14 +293,13 @@ export default function InvitationLetterHtml({
             clases, deberá realizar la presentación de las actas 01, 02, 03, 04
             de manera obligatoria y 05 si corresponde, para realizar la
             solicitud de desembolso de honorarios de {letter.amount} Bs.{" "}
-            {formatAmountLiteral(letter.amount, "es")}
-            00/100 bolivianos (<strong>{letter.billingType}</strong>) los cuales
-            serán depositados al número de cuenta que sea brindado por su
-            persona para el abono en fechas {letter.paymentStartDate} o{" "}
-            {letter.paymentEndDate} del mes. En caso de no presentar las actas,
-            no se procede al cumplimiento del depósito en fechas estipuladas, es
-            responsabilidad del docente cumplir las fechas para la efectuación
-            de pago.
+            {formatAmountLiteral(letter.amount, "es")} 00/100 (
+            <strong>{letter.billingType}</strong>) los cuales serán depositados
+            al número de cuenta que sea brindado por su persona para el abono en
+            fechas {letter.paymentStartDate} o {letter.paymentEndDate} del mes.
+            En caso de no presentar las actas, no se procede al cumplimiento del
+            depósito en fechas estipuladas, es responsabilidad del docente
+            cumplir las fechas para la efectuación de pago.
           </p>
           <p>
             Asimismo, aclarar que se enviará el formato de los informes y los
@@ -253,21 +324,20 @@ export default function InvitationLetterHtml({
         </div>
 
         <p>Sin otro particular, me despido atentamente.</p>
-
-        <div
-          className="flex flex-col mt-4 text-center text-sm font-semibold pb-2"
-          style={{
-            background: "linear-gradient(to right, rgb(255,0,0), rgb(0,0,0))",
-            paddingBottom: "4px",
-            color: "rgb(31, 41, 55)",
-          }}
-        >
-          <div className="bg-white">
-            <p>AVENIDA RAMÓN RIVERO - PLAZUELA QUINTANILLA</p>
-            <p>EDIFICIO LOS TIEMPOS | TORRE 1 - PISO 10 | CEL: +591 62671307</p>
-          </div>
+      </div>
+      <div
+        className="flex flex-col mt-4 text-center text-sm font-semibold pb-2"
+        style={{
+          background: "linear-gradient(to right, rgb(255,0,0), rgb(0,0,0))",
+          paddingBottom: "4px",
+          color: "rgb(31, 41, 55)",
+        }}
+      >
+        <div className="bg-white">
+          <p>AVENIDA RAMÓN RIVERO - PLAZUELA QUINTANILLA</p>
+          <p>EDIFICIO LOS TIEMPOS | TORRE 1 - PISO 10 | CEL: +591 62671307</p>
         </div>
       </div>
-    </>
+    </div>
   );
 }

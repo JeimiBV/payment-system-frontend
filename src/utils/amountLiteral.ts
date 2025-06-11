@@ -8,6 +8,18 @@ const converters: Record<string, ToWords> = {
       ignoreDecimal: false,
       ignoreZeroCurrency: false,
       doNotAddOnly: true,
+      currencyOptions: {
+        plural: "bolivianos",
+        singular: "boliviano",
+        name: "",
+        symbol: "",
+        fractionalUnit: {
+          name: "",
+          plural: "",
+          singular: undefined,
+          symbol: ""
+        }
+      },
     },
   }),
   en: new ToWords({
@@ -17,6 +29,18 @@ const converters: Record<string, ToWords> = {
       ignoreDecimal: false,
       ignoreZeroCurrency: false,
       doNotAddOnly: true,
+      currencyOptions: {
+        plural: "dollars",
+        singular: "dollar",
+        name: "",
+        symbol: "",
+        fractionalUnit: {
+          name: "",
+          plural: "",
+          singular: undefined,
+          symbol: ""
+        }
+      },
     },
   }),
 };
