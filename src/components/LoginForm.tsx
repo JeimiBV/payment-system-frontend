@@ -4,6 +4,9 @@ import { jwtDecode } from "jwt-decode";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { InputField } from "./ui/Input";
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
+import { post } from "@/lib/api";
 
 type LoginData = {
   username: string;
@@ -18,21 +21,24 @@ export default function LoginForm() {
   } = useForm<LoginData>();
   const navigate = useRouter().push;
 
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      navigate("/admin/invitation-letters");
+    }
+  }, []);
+
   const onSubmit = async (data: LoginData) => {
+    setLoading(true);
     try {
-      const res = await fetch("http://localhost:8080/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+      const result = await post<{ token: string }>(
+        "http://localhost:8080/auth/login",
+        data,
+        false
+      );
 
-      if (!res.ok) {
-        throw new Error("Error al iniciar sesión");
-      }
-
-      const result = await res.json();
       localStorage.setItem("token", result.token);
 
       const decodedToken = jwtDecode<{ role: string }>(result.token);
@@ -45,6 +51,8 @@ export default function LoginForm() {
     } catch (err) {
       console.error(err);
       navigate("/login");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -69,9 +77,13 @@ export default function LoginForm() {
 
       <button
         type="submit"
-        className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700"
+        disabled={loading}
+        className={`w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-2 rounded-md transition-all ${
+          loading ? "opacity-70 cursor-not-allowed" : "hover:bg-blue-700"
+        }`}
       >
-        Iniciar sesión
+        {loading && <Loader2 className="animate-spin h-5 w-5" />}
+        {loading ? "Iniciando..." : "Iniciar sesión"}
       </button>
     </form>
   );

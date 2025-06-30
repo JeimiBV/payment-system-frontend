@@ -33,10 +33,8 @@ export default function InvitationLetterPage() {
 
   const handleDelete = async (id: number) => {
     try {
-      await del<InvitationLetterI>(
-        `${process.env.NEXT_PUBLIC_API_URL}/invitation-letters/${id}`
-      );
-      toast.success("Carta de invitación eliminada exitosamente");
+      await del(`${process.env.NEXT_PUBLIC_API_URL}/invitation-letters/${id}`);
+      toast.success("Carta eliminada correctamente");
       refetch();
     } catch (err) {
       toast.error(
