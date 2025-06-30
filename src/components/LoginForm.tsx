@@ -3,6 +3,7 @@
 import { jwtDecode } from "jwt-decode";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { InputField } from "./ui/Input";
 
 type LoginData = {
   username: string;
@@ -37,46 +38,34 @@ export default function LoginForm() {
       const decodedToken = jwtDecode<{ role: string }>(result.token);
 
       if (decodedToken.role === "ADMIN") {
-        navigate("/admin/dashboard");
+        navigate("/admin/invitation-letters");
       } else {
         navigate("/user/dashboard");
       }
     } catch (err) {
       console.error(err);
-      navigate("/login")
+      navigate("/login");
     }
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div>
-        <label htmlFor="username" className="block text-sm font-medium">
-          Usuario
-        </label>
-        <input
-          id="username"
-          {...register("username", { required: "El usuario es requerido" })}
-          className="w-full px-3 py-2 border rounded-md"
-        />
-        {errors.username && (
-          <p className="text-sm text-red-600">{errors.username.message}</p>
-        )}
-      </div>
+      <InputField
+        label="Usuario"
+        name="username"
+        register={register}
+        error={errors.username?.message}
+        placeholder="Ingresa tu usuario"
+      />
 
-      <div>
-        <label htmlFor="password" className="block text-sm font-medium">
-          Contraseña
-        </label>
-        <input
-          id="password"
-          type="password"
-          {...register("password", { required: "La contraseña es requerida" })}
-          className="w-full px-3 py-2 border rounded-md"
-        />
-        {errors.password && (
-          <p className="text-sm text-red-600">{errors.password.message}</p>
-        )}
-      </div>
+      <InputField
+        label="Contraseña"
+        name="password"
+        type="password"
+        register={register}
+        error={errors.password?.message}
+        placeholder="••••••"
+      />
 
       <button
         type="submit"

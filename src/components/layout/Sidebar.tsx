@@ -1,11 +1,10 @@
 "use client";
 
-import { BanknoteArrowUp, File, FileDigit, Home } from "lucide-react";
+import { BanknoteArrowUp, File, FileDigit } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 const navItems = [
-  { label: "Dashboard", icon: Home, href: "/dashboard" },
   { label: "Cartas de invitación", icon: File, href: "/admin/invitation-letters" },
   { label: "Acta de notas", icon: FileDigit, href: "/admin/grade-reports" },
   { label: "Carta de pago", icon: BanknoteArrowUp, href: "/payment-letters" },
@@ -13,7 +12,7 @@ const navItems = [
 
 export default function Sidebar() {
   return (
-    <aside className="w-64 h-screen bg-gray-900 text-white flex flex-col justify-between px-4 py-6">
+    <aside className="w-64 h-screen bg-gray-800 text-white flex flex-col justify-between pl-4 py-6">
       <div>
         <h1 className="text-2xl font-bold mb-6">Admin</h1>
 
@@ -22,7 +21,7 @@ export default function Sidebar() {
             <Link
               key={label}
               href={href}
-              className="flex items-center gap-3 text-sm px-3 py-2 rounded-md hover:bg-gray-800 transition-colors"
+              className="flex items-center gap-3 text-sm px-3 py-2 rounded-md hover:bg-gray-200/20 transition-colors"
             >
               <Icon size={18} />
               {label}

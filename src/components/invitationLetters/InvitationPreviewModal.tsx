@@ -1,75 +1,61 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { InvitationLetterI } from "@/types/invitationLetter";
-import InvitationLetterHtml from "./InvitationLetterHtml";
+import {
+  InvitationLetterI,
+} from "@/types/invitationLetter";
+import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
+import InvitationLetterDocument from "./InvitationDocument/InvitationLetterDocument";
+import { useFetch } from "@/hooks/useFetch";
 
 export default function InvitationPreviewModal({
-  carta,
+  id,
   onClose,
 }: {
-  carta: InvitationLetterI;
+  id: number;
   onClose: () => void;
 }) {
-  const printRef = useRef<HTMLDivElement>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const {
+    data: letter,
+    loading,
+    error,
+  } = useFetch<InvitationLetterI>(
+    `${process.env.NEXT_PUBLIC_API_URL}/invitation-letters/${id}`
+  );
 
-  const handleDownloadPDF = async () => {
-    if (!printRef.current || isLoading) return;
+  if (loading)
+    return <div className="p-4 text-white">Cargando vista previa...</div>;
+  if (error || !letter || !letter.id)
+    return <div className="p-4 text-red-500">Error al cargar la carta.</div>;
 
-    setIsLoading(true);
-
-    try {
-      const html2pdfModule = await import("html2pdf.js");
-      const html2pdf = html2pdfModule.default || html2pdfModule;
-
-      const opt = {
-        margin: 10,
-        filename: `CARTA DE INVITACION_${carta.to}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 3,
-          useCORS: true,
-        },
-        jsPDF: {
-          unit: "mm",
-          format: "letter",
-          orientation: "portrait",
-        },
-      };
-
-      await new Promise((res) => setTimeout(res, 500));
-      await html2pdf().set(opt).from(printRef.current).save();
-    } catch (error) {
-      console.error("Error al generar PDF:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-gray-100 rounded-lg shadow-xl w-full max-w-4xl flex flex-col max-h-[90vh]">
-        <div className="flex justify-between items-center p-4 border-b">
-          <h2 className="text-xl font-bold">Previsualización</h2>
-          <div className="flex gap-2">
-            <button
-              onClick={handleDownloadPDF}
-              disabled={isLoading}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded disabled:opacity-50"
-            >
-              {isLoading ? "Generando PDF..." : "Descargar PDF"}
-            </button>
-            <button
-              onClick={onClose}
-              className="text-gray-500 hover:text-gray-700 p-2"
-            >
-              ✕
-            </button>
-          </div>
+    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-10">
+      <div className="bg-gray-900 rounded-lg shadow-xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between p-4 border-b">
+          <h2 className="text-lg font-semibold text-gray-300">
+            Vista Previa de la Carta
+          </h2>
+          <button
+            onClick={onClose}
+            className="text-gray-300 hover:text-gray-700 text-2xl"
+          >
+            &times;
+          </button>
         </div>
 
-        <div ref={printRef} className="overflow-y-auto p-6 flex-1 bg-white">
-          <InvitationLetterHtml letter={carta} />
+        <div className="flex-1 overflow-hidden">
+          <PDFViewer width="100%" height="100%">
+            <InvitationLetterDocument letter={letter} />
+          </PDFViewer>
+        </div>
+
+        <div className="p-4 border-t flex justify-end">
+          <PDFDownloadLink
+            document={<InvitationLetterDocument letter={letter} />}
+            fileName={`CARTA DE INVITACION - ${letter.to}.pdf`}
+            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 font-medium"
+          >
+            {({ loading }) => (loading ? "Generando..." : "Descargar PDF")}
+          </PDFDownloadLink>
         </div>
       </div>
     </div>

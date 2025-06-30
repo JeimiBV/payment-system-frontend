@@ -8,7 +8,7 @@ export default function Header() {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
   return (
-    <nav className="bg-gray-800">
+    <nav className="bg-white border-b-1 border-gray-200 shadow-sm">
       <div className="relative flex items-center p-4 justify-end px-2">
         <button
           type="button"

@@ -10,11 +10,13 @@ export interface InvitationLetterI {
   amount: number;
   platformUrl: string;
   gradesEmail: string;
-  sessions: {
-    activity: string;
-    date: string;
-    time: string;
-  }[];
-  paymentStartDate: string;
-  paymentEndDate: string;
+  sessions: InvitationLetterSessionI[];
 }
+
+export interface InvitationLetterSessionI {
+  activity: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+}
+

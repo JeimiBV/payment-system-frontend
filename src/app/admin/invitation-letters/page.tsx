@@ -1,148 +1,93 @@
 "use client";
 
 import { useState } from "react";
-import { InvitationCard } from "@/components/invitationLetters/InvitationCard";
 import { InvitationLetterI } from "@/types/invitationLetter";
 import InvitationPreviewModal from "@/components/invitationLetters/InvitationPreviewModal";
-
-const datosEjemplo: InvitationLetterI[] = [
-  {
-    id: 1,
-    date: "2023-10-01",
-    from: "Anahi Daniela Vega Rojas",
-    to: "Jeimi Barral",
-    program:
-      "MAESTRÍA EN DERECHO NOTARIAL Y REGISTRAL E INMOBILIARIO (V1 G1 2023 S23 U9)",
-    module:
-      "Módulo 0: Gestión de Tecnologías de la Información Aplicadas a la Educación",
-    billingType: "Con Factura",
-    content:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-    amount: 1500,
-    platformUrl: "https://example.com/platform",
-    gradesEmail: "anahi.vega@esam.edu.bo",
-    sessions: [
-      {
-        activity: "Sesión 1: Introducción a las TIC",
-        date: "2023-10-05",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 2: Herramientas digitales para la educación",
-        date: "2023-10-12",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 3: Evaluación y calificación en entornos digitales",
-        date: "2023-10-19",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 4: Uso de plataformas educativas",
-        date: "2023-10-26",
-        time: "18:00 - 20:00",
-      },
-    ],
-    paymentStartDate: "2023-10-01",
-    paymentEndDate: "2023-10-31",
-  },
-  {
-    id: 2,
-    date: "2023-10-02",
-    from: "Carlos Pérez",
-    to: "Jeimi Barral Valverde",
-    program:
-      "MAESTRÍA EN DERECHO NOTARIAL Y REGISTRAL E INMOBILIARIO (V1 G1 2023 S23 U9)",
-    module: "Módulo 1: Derecho Notarial",
-    billingType: "Sin Factura",
-    content: "Contenido mínimo del módulo y estructura de calificación.",
-    amount: 1200,
-    platformUrl: "https://example.com/platform",
-    gradesEmail: "carlos.perez@esam.edu.bo",
-    sessions: [
-      {
-        activity: "Sesión 1: Introducción al Derecho Notarial",
-        date: "2023-10-06",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 2: Actos notariales y su validez",
-        date: "2023-10-13",
-        time: "18:00 - 20:00",
-      },
-    ],
-    paymentStartDate: "2023-10-02",
-    paymentEndDate: "2023-10-30",
-  },
-  {
-    id: 3,
-    date: "2023-10-03",
-    from: "María López",
-    to: "Jeimi Alejandra Barral Valverde",
-    program:
-      "MAESTRÍA EN DERECHO NOTARIAL Y REGISTRAL E INMOBILIARIO (V1 G1 2023 S23 U9)",
-    module: "Módulo 2: Derecho Registral",
-    billingType: "Con Factura",
-    content: "Contenido mínimo del módulo y estructura de calificación.",
-    amount: 1300,
-    platformUrl: "https://example.com/platform",
-    gradesEmail: "maria.lopez@esam.edu.bo",
-    sessions: [
-      {
-        activity: "Sesión 1: Introducción al Derecho Registral",
-        date: "2023-10-07",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 2: Procedimientos registrales",
-        date: "2023-10-14",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 3: Efectos de los actos registrales",
-        date: "2023-10-21",
-        time: "18:00 - 20:00",
-      },
-      {
-        activity: "Sesión 4: Casos prácticos en Derecho Registral",
-        date: "2023-10-28",
-        time: "18:00 - 20:00",
-      },
-    ],
-    paymentStartDate: "2023-10-03",
-    paymentEndDate: "2023-10-31",
-  },
-];
+import { useFetch } from "@/hooks/useFetch";
+import { useRouter } from "next/navigation";
+import { InvitationList } from "@/components/invitationLetters/InvitationTable";
+import { del } from "@/lib/api";
+import toast from "react-hot-toast";
 
 export default function InvitationLetterPage() {
+  const {
+    data: letters = [],
+    loading,
+    error,
+    refetch,
+  } = useFetch<InvitationLetterI[]>(
+    `${process.env.NEXT_PUBLIC_API_URL}/invitation-letters`
+  );
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedLetter, setSelectedLetter] =
     useState<InvitationLetterI | null>(null);
+  const navigate = useRouter().push;
 
   const handlePreview = (id: number) => {
-    const carta = datosEjemplo.find((c) => c.id === id);
+    const carta = letters?.find((c) => c.id === id);
     if (carta) {
       setSelectedLetter(carta);
       setModalOpen(true);
     }
   };
 
+  const handleDelete = async (id: number) => {
+    try {
+      await del<InvitationLetterI>(
+        `${process.env.NEXT_PUBLIC_API_URL}/invitation-letters/${id}`
+      );
+      toast.success("Carta de invitación eliminada exitosamente");
+      refetch();
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Error al eliminar la carta"
+      );
+    }
+  };
+
+  if (loading) return <p>Cargando...</p>;
+  if (error) return <p className="text-red-500">Error: {error}</p>;
+
   return (
     <div className="p-4 mx-auto space-y-5">
-      <div className="flex flex-col">
-        <h1 className="text-xl font-semibold text-gray-900">
-          Cartas de invitación
-        </h1>
-        <p className="mt-2 text-sm text-gray-700">
-          Lista de cartas generadas para docentes invitados.
-        </p>
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col w-2/3">
+          <h1 className="text-xl font-semibold text-gray-900">
+            Cartas de invitación
+          </h1>
+          <p className="mt-2 text-sm text-gray-700">
+            Lista de cartas generadas para docentes invitados.
+          </p>
+        </div>
+        <div className="flex w-1/3 p-4 rounded gap-4">
+          <input
+            type="text"
+            placeholder="Buscar por nombre del docente..."
+            className=" p-2 border border-gray-300 rounded w-3/4"
+            onChange={(e) => {
+              console.log("Buscar:", e.target.value);
+            }}
+          />
+          <button
+            className="bg-blue-500 text-white rounded w-1/4"
+            onClick={() => {
+              navigate("/admin/invitation-letters/new");
+            }}
+          >
+            Agregar
+          </button>
+        </div>
       </div>
 
-      <InvitationCard letters={datosEjemplo} onPreview={handlePreview} />
+      <InvitationList
+        letters={letters}
+        onPreview={handlePreview}
+        onDelete={handleDelete}
+      />
 
       {selectedLetter && modalOpen && (
         <InvitationPreviewModal
-          carta={selectedLetter}
+          id={selectedLetter.id}
           onClose={() => setModalOpen(false)}
         />
       )}
